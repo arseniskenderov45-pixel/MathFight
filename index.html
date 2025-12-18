@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathFighting: Clash of Minds</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="start-screen" class="menu-overlay">
+      <div class="menu-box">
+        <h1>MATH FIGHTING</h1>
+        <div class="team-setup">
+          <div class="team-input red-setup">
+            <h3>Red Team</h3>
+            <input
+              type="text"
+              id="red-name-input"
+              placeholder="Team Name"
+              value="Red Team"
+            />
+            <label>Choose Hero:</label>
+            <select id="red-skin-select">
+              <option value="🥷">Ninja</option>
+              <option value="🏴‍☠️">Pirate</option>
+              <option value="👹">Samurai</option>
+              <option value="🧛">Vampire</option>
+              <option value="🛡️">Knight</option>
+              <option value="💪🏿">Black Bodybuilder</option>
+            </select>
+          </div>
+          <div class="vs">VS</div>
+          <div class="team-input blue-setup">
+            <h3>Blue Team</h3>
+            <input
+              type="text"
+              id="blue-name-input"
+              placeholder="Team Name"
+              value="Blue Team"
+            />
+            <label>Choose Hero:</label>
+            <select id="blue-skin-select">
+              <option value="🏴‍☠️" selected>Pirate</option>
+              <option value="🥷">Ninja</option>
+              <option value="👹">Samurai</option>
+              <option value="🧛">Vampire</option>
+              <option value="🛡️">Knight</option>
+              <option value="💪🏿">Black Bodybuilder</option>
+            </select>
+          </div>
+        </div>
+        <div class="menu-buttons">
+          <button id="start-btn">START NEW BATTLE</button>
+          <button id="editor-open-btn" class="secondary-btn">
+            ✏️ QUESTION EDITOR
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="editor-screen" class="menu-overlay hidden">
+      <div class="editor-box">
+        <h2>Question Editor</h2>
+        <div class="editor-layout">
+          <div class="questions-list-panel">
+            <h3>All Questions</h3>
+            <div id="editor-list" class="scroll-list"></div>
+            <button id="add-new-btn" class="small-btn">+ Add New</button>
+          </div>
+          <div class="edit-form-panel">
+            <div class="form-group">
+              <label>Question Text:</label>
+              <textarea id="edit-q-text" rows="3"></textarea>
+            </div>
+            <div class="form-grid">
+              <input type="text" id="edit-opt-0" placeholder="Option A" />
+              <input type="text" id="edit-opt-1" placeholder="Option B" />
+              <input type="text" id="edit-opt-2" placeholder="Option C" />
+              <input type="text" id="edit-opt-3" placeholder="Option D" />
+            </div>
+            <div class="form-grid">
+              <div>
+                <label>Correct:</label>
+                <select id="edit-correct">
+                  <option value="0">A</option>
+                  <option value="1">B</option>
+                  <option value="2">C</option>
+                  <option value="3">D</option>
+                </select>
+              </div>
+              <div>
+                <label>Level:</label>
+                <select id="edit-level">
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+              <div>
+                <label>Damage:</label>
+                <input type="number" id="edit-damage" value="15" />
+              </div>
+              <div>
+                <label>Topic:</label>
+                <input type="text" id="edit-topic" value="Math" />
+              </div>
+            </div>
+            <div class="editor-actions">
+              <button id="save-q-btn" class="save-btn">Save</button>
+              <button id="delete-q-btn" class="delete-btn">Delete</button>
+            </div>
+            <button
+              id="reset-db-btn"
+              class="small-btn"
+              style="background: #e67e22; margin-top: 10px"
+            >
+              ⚠️ Reset Default Questions
+            </button>
+          </div>
+        </div>
+        <button id="close-editor-btn" class="close-btn">Close Editor</button>
+      </div>
+    </div>
+
+    <div id="game-arena" class="arena-container hidden">
+      <button id="force-end-btn" class="quit-btn">End Match ❌</button>
+
+      <div class="top-hud">
+        <div class="timer-box">
+          <span>Time:</span>
+          <span id="timer-display">20</span>
+        </div>
+      </div>
+
+      <div class="fighters-area">
+        <div id="red-fighter" class="fighter">
+          <div id="red-avatar" class="avatar"></div>
+          <h3 id="red-name-display">Red</h3>
+          <div class="hp-bar-container">
+            <div id="red-hp" class="hp-bar" style="width: 100%">100</div>
+          </div>
+        </div>
+
+        <div id="blue-fighter" class="fighter">
+          <div id="blue-avatar" class="avatar"></div>
+          <h3 id="blue-name-display">Blue</h3>
+          <div class="hp-bar-container">
+            <div id="blue-hp" class="hp-bar" style="width: 100%">100</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-panel">
+        <div id="turn-indicator" class="turn-indicator">Turn</div>
+        <span id="difficulty-badge" class="difficulty-badge">Difficulty</span>
+        <div id="question-text" class="question-text">Loading...</div>
+        <div class="options-grid" id="options-container"></div>
+      </div>
+    </div>
+
+    <div id="game-over" class="menu-overlay hidden">
+      <div class="menu-box">
+        <h1 id="winner-text">Winner!</h1>
+        <p id="end-reason">Reason</p>
+        <button id="restart-btn">New Game</button>
+      </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
